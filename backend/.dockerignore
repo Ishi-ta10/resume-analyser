@@ -1,0 +1,22 @@
+# Keep the Docker build context (and the Hugging Face Space repo) lean.
+.venv/
+venv/
+env/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Secrets are provided as Space "Secrets", never baked into the image.
+.env
+
+# Trained sklearn models are regenerated on first use; don't ship stale ones.
+ml/artifacts/
+*.joblib
+*.pkl
+
+# Caches
+.cache/
+.mypy_cache/
+.pytest_cache/
+*.log

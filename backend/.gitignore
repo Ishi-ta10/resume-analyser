@@ -1,0 +1,24 @@
+# This file matters when the backend/ folder is pushed as the root of a
+# Hugging Face Space. It prevents the local virtualenv, caches, secrets, and
+# regenerated model artifacts from ever being committed/pushed.
+.venv/
+venv/
+env/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Secrets — provided as Space "Secrets", never committed.
+.env
+
+# Trained sklearn models are regenerated on first use.
+ml/artifacts/
+*.joblib
+*.pkl
+
+# Caches / logs
+.cache/
+.mypy_cache/
+.pytest_cache/
+*.log
